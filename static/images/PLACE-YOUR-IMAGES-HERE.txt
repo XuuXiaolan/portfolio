@@ -1,0 +1,2 @@
+Put .png, .jpg, .webp, or .svg images here.
+Configure paths in hugo.toml and project front matter.

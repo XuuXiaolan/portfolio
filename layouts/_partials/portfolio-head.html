@@ -1,0 +1,25 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ if .IsHome }}
+  <meta name="description" content="Projects and portfolio of Xu Xiaolan.">
+  <title>{{ site.Title }}</title>
+{{ else }}
+  <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 155 }}{{ end }}">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+{{ end }}
+<meta name="theme-color" content="#f7f3eb">
+<!-- This is inline on purpose: the theme is applied before the stylesheet renders. -->
+<script>
+(function () {
+  var choice = null;
+  try { choice = window.localStorage.getItem('portfolio-theme'); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = (choice === 'dark' || choice === 'light') ? choice : (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ "css/portfolio.css" | relURL }}?v=3">

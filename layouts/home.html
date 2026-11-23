@@ -1,0 +1,123 @@
+{{- $projects := where site.RegularPages "Section" "posts" -}}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {{ partial "portfolio-head.html" . }}
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "portfolio-header.html" . }}
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <h1 id="intro-title">Hi, I'm <em>Xu Xiaolan.</em><br>Here's what I've been making.</h1>
+        <p class="hero-description">A collection of my public game and modding projects.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">See my work <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="https://github.com/XuuXiaolan" target="_blank"
+            rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        {{ with site.Params.heroImage }}
+        <img src="{{ . | relURL }}"
+          alt="{{ with site.Params.heroImageAlt }}{{ . }}{{ else }}My portfolio image{{ end }}" fetchpriority="high">
+        {{ else }}
+        <div class="hero-placeholder">
+          <span class="placeholder-plus" aria-hidden="true">＋</span>
+          <p>Your photo or illustration goes here.</p>
+          <small>Add <code>heroImage</code> to <code>hugo.toml</code>.</small>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+
+    <section id="projects" class="projects-section shell" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="projects-title"><em>My work.</em></h2>
+        </div>
+      </div>
+
+      {{ if gt (len $projects) 0 }}
+      <div class="project-grid">
+        {{ range $projects }}
+        {{ $project := . }}
+        {{ $cover := or .Params.cover .Params.image .Params.featured_image }}
+        <article class="project-card">
+          <a class="project-media" href="{{ .RelPermalink }}" aria-label="Read about {{ .Title }}">
+            {{ with $cover }}
+            <img src="{{ . | relURL }}" alt="{{ $project.Title }} project preview" loading="lazy">
+            {{ else }}
+            <div class="project-image-placeholder">
+              <span aria-hidden="true">＋</span>
+              <small>Add your project image</small>
+            </div>
+            {{ end }}
+          </a>
+          <div class="project-body">
+            <div class="project-heading">
+              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              <span aria-hidden="true">↗</span>
+            </div>
+            <p class="project-description">{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary | plainify |
+              truncate 150 }}{{ end }}</p>
+            {{ with .Params.tags }}<div class="project-tags">{{ range first 4 . }}<span class="tag">{{ . }}</span>{{ end
+              }}</div>{{ end }}
+            <div class="project-links">
+              <a href="{{ .RelPermalink }}">Read about it ↗</a>
+              {{ with (or .Params.repo .Params.github) }}<a href="{{ . }}" target="_blank"
+                rel="noopener noreferrer">Source ↗</a>{{ end }}
+              {{ with .Params.demo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Live site ↗</a>{{ end
+              }}
+            </div>
+          </div>
+        </article>
+        {{ end }}
+      </div>
+      {{ else }}
+      <div class="empty-projects">Add a published Markdown file in <code>content/posts/</code> to show a project here.
+      </div>
+      {{ end }}
+    </section>
+
+    <section id="about" class="about-section shell" aria-labelledby="about-title">
+      <div class="about-layout">
+        <div>
+          <p class="eyebrow">Things worth mentioning about myself.</p>
+          <h2 id="about-title">About me</h2>
+        </div>
+        <div class="about-copy">
+          {{ with .Content }}{{ . }}{{ else }}
+          <p>I enjoy making mods for unity games like lethal company, I also enjoy making and designing games, figuring
+            out how to
+            design and implement things.</p>
+          </p>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section shell" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Let's <em>talk.</em></h2>
+          <p>Have a question about my mods or want to collaborate/commission me? I'd love to hear from you.</p>
+          <p>You can either find me on Github or find me on Discord under @xuxiaolan</p>
+        </div>
+        <div class="contact-links">
+          {{ with site.Params.email }}<a class="button button-primary" href="mailto:{{ . }}">Email me ↗</a>{{ end }}
+          <a class="button button-secondary" href="https://github.com/XuuXiaolan" target="_blank"
+            rel="noopener noreferrer">Find me on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  {{ partial "portfolio-footer.html" . }}
+</body>
+
+</html>

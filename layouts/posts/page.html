@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{ partial "portfolio-head.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "portfolio-header.html" . }}
+  <main id="main" class="article-shell shell">
+    <a class="back-link" href="{{ site.Home.RelPermalink }}#projects">← All projects</a>
+    <article class="project-article">
+      <header class="article-header">
+        <p class="eyebrow">Project notes</p>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.description }}<p class="article-deck">{{ . }}</p>{{ end }}
+        {{ with .Params.tags }}<div class="project-tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>{{ end }}
+      </header>
+      {{ $cover := or .Params.cover .Params.image .Params.featured_image }}
+      {{ with $cover }}<img class="article-cover" src="{{ . | relURL }}" alt="{{ $.Title }} project preview">{{ end }}
+      <div class="article-content">{{ .Content }}</div>
+      <div class="article-actions">
+        {{ with (or .Params.repo .Params.github) }}<a class="button button-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">Source code ↗</a>{{ end }}
+        {{ with .Params.demo }}<a class="button button-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">Live site ↗</a>{{ end }}
+      </div>
+    </article>
+    <a class="back-link" href="{{ site.Home.RelPermalink }}#projects">← Back to projects</a>
+  </main>
+  {{ partial "portfolio-footer.html" . }}
+</body>
+</html>

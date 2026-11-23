@@ -1,0 +1,51 @@
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>© {{ now.Year }} Xu Xiaolan</span>
+    <a href="https://github.com/XuuXiaolan" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a>
+  </div>
+</footer>
+<!-- Kept inline so theme switching works even if a separate JS file is missing or cached. -->
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var key = 'portfolio-theme';
+  var buttons = document.querySelectorAll('[data-theme-toggle]');
+  var metaColor = document.querySelector('meta[name="theme-color"]');
+  var system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function apply(theme, save) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    buttons.forEach(function (button) {
+      var dark = theme === 'dark';
+      button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      var icon = button.querySelector('.theme-icon');
+      var label = button.querySelector('.theme-label');
+      if (icon) icon.textContent = dark ? '☀' : '☾';
+      if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+    });
+    if (metaColor) metaColor.setAttribute('content', theme === 'dark' ? '#1b211f' : '#f7f3eb');
+    if (save) {
+      try { window.localStorage.setItem(key, theme); } catch (e) {}
+    }
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    });
+  });
+
+  if (system && typeof system.addEventListener === 'function') {
+    system.addEventListener('change', function (event) {
+      var stored = null;
+      try { stored = window.localStorage.getItem(key); } catch (e) {}
+      if (stored !== 'dark' && stored !== 'light') apply(event.matches ? 'dark' : 'light', false);
+    });
+  }
+
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+})();
+</script>
