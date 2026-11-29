@@ -3,4 +3,5 @@ title = 'Simulation Project'
 draft = false
 +++
 
-Simulation is my second mod, found at [Here](https://thunderstore.io/c/lethal-company/p/TeamXiaolan/DawnLib/)
+Simulation was a project filled with a bunch of editor tooling for diagnostics and testing purposes.
+It was created as a project for me to mess around, mess with HUD, UI, runtime editor stuff, etc.
